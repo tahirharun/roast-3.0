@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Roast Boss Battle</title>
+
+<style>
+body {
+    background: #0d0d0d;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding-top: 70px;
+}
+
+input {
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    margin-top: 20px;
+    padding: 15px 35px;
+    font-size: 20px;
+    background: crimson;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#level {
+    margin: 25px;
+    font-size: 22px;
+    color: orange;
+}
+
+#roast {
+    font-size: 28px;
+    color: gold;
+    min-height: 80px;
+}
+
+.bar {
+    width: 80%;
+    height: 25px;
+    background: #333;
+    margin: auto;
+    border-radius: 20px;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: red;
+    border-radius: 20px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<h1>ROAST BOSS BATTLE</h1>
+
+<p>Enter your victim</p>
+
+<input id="name" placeholder="Friend's name">
+
+
+<br>
+
+<button onclick="roast()">START ROAST</button>
+
+
+<div id="level">
+Roast Level: 0/10
+</div>
+
+
+<div class="bar">
+<div class="progress" id="bar"></div>
+</div>
+
+
+<p id="roast">
+Waiting for destruction...
+</p>
+
+
+
+<script>
+
+let count = 0;
+
+
+let roasts = [
+
+"{{name}} is actually amazing... at confusing everyone.",
+
+"{{name}} is so confunsing... Scientists are still trying to understand why.",
+
+"{{name}}'s brain is running on a free trial.",
+
+"{{name}} thinks faster than a calculator... even the calculator is scared of them.",
+
+"{{name}} has two brain cells and they're both fighting.",
+
+"{{name}}'s WiFi connection is faster than their thoughts.",
+
+"{{name}} doesn't need a GPS. They are already lost.",
+
+"{{name}}'s confidence is 100%. Their accuracy is -2%.",
+
+"{{name}} is proof that humans can't survive without being lost.",
+
+"FINAL BOSS: {{name}} has reached maximum roast damage. Even the button is roating him now 💀🔥"
+
+];
+
+
+function roast(){
+
+let friend = document.getElementById("name").value;
+
+if(friend==""){
+friend="Your friend";
+}
+
+
+count++;
+
+if(count <= 10){
+
+let message = roasts[count-1];
+
+message = message.replaceAll("{{name}}", friend);
+
+document.getElementById("roast").innerHTML = message;
+
+document.getElementById("level").innerHTML =
+"Roast Level: " + count + "/10";
+
+
+document.getElementById("bar").style.width =
+(count * 10) + "%";
+
+}
+
+else{
+
+document.getElementById("roast").innerHTML =
+"💀 SYSTEM ERROR: Roast engine overheated.";
+
+}
+
+}
+
+
+</script>
+
+
+</body>
+</html>
