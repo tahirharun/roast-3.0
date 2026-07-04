@@ -1,72 +1,135 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Roast Boss Battle</title>
 
 <style>
-body {
-    background: #0d0d0d;
-    color: white;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    padding-top: 70px;
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-input {
-    padding: 12px;
-    font-size: 18px;
-    border-radius: 8px;
-    border: none;
+body{
+    background:#0d0d0d;
+    color:white;
+    font-family:Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
 }
 
-button {
-    margin-top: 20px;
-    padding: 15px 35px;
-    font-size: 20px;
-    background: crimson;
-    color: white;
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
+.container{
+    width:100%;
+    max-width:500px;
+    text-align:center;
 }
 
-button:hover {
-    transform: scale(1.1);
+h1{
+    font-size:2rem;
+    margin-bottom:20px;
 }
 
-#level {
-    margin: 25px;
-    font-size: 22px;
-    color: orange;
+p{
+    margin:15px 0;
 }
 
-#roast {
-    font-size: 28px;
-    color: gold;
-    min-height: 80px;
+input{
+    width:100%;
+    padding:14px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    outline:none;
 }
 
-.bar {
-    width: 80%;
-    height: 25px;
-    background: #333;
-    margin: auto;
-    border-radius: 20px;
+button{
+    width:100%;
+    margin-top:20px;
+    padding:15px;
+    font-size:20px;
+    background:crimson;
+    color:white;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.3s;
 }
 
-.progress {
-    height: 100%;
-    width: 0%;
-    background: red;
-    border-radius: 20px;
+button:hover{
+    transform:scale(1.03);
+}
+
+button:active{
+    transform:scale(.98);
+}
+
+#level{
+    margin:25px 0;
+    font-size:22px;
+    color:orange;
+}
+
+.bar{
+    width:100%;
+    height:24px;
+    background:#333;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress{
+    width:0%;
+    height:100%;
+    background:red;
+    border-radius:20px;
+    transition:.4s;
+}
+
+#roast{
+    margin-top:25px;
+    font-size:1.5rem;
+    color:gold;
+    min-height:90px;
+    line-height:1.5;
+}
+
+@media (max-width:600px){
+
+    h1{
+        font-size:1.7rem;
+    }
+
+    input{
+        font-size:16px;
+    }
+
+    button{
+        font-size:18px;
+    }
+
+    #level{
+        font-size:18px;
+    }
+
+    #roast{
+        font-size:1.2rem;
+    }
+
 }
 
 </style>
-
 </head>
 
-
 <body>
+
+<div class="container">
 
 <h1>ROAST BOSS BATTLE</h1>
 
@@ -74,38 +137,31 @@ button:hover {
 
 <input id="name" placeholder="Friend's name">
 
-
-<br>
-
 <button onclick="roast()">START ROAST</button>
-
 
 <div id="level">
 Roast Level: 0/10
 </div>
 
-
 <div class="bar">
-<div class="progress" id="bar"></div>
+    <div class="progress" id="bar"></div>
 </div>
-
 
 <p id="roast">
 Waiting for destruction...
 </p>
 
-
+</div>
 
 <script>
 
 let count = 0;
 
-
 let roasts = [
 
 "{{name}} is actually amazing... at confusing everyone.",
 
-"{{name}} is so confunsing... Scientists are still trying to understand why.",
+"{{name}} is so confusing... Scientists are still trying to understand why.",
 
 "{{name}}'s brain is running on a free trial.",
 
@@ -121,51 +177,44 @@ let roasts = [
 
 "{{name}} is proof that humans can't survive without being lost.",
 
-"FINAL BOSS: {{name}} has reached maximum roast damage. Even the button is roating him now 💀🔥"
+"FINAL BOSS: {{name}} has reached maximum roast damage. Even the button is roasting them now 💀🔥"
 
 ];
-
 
 function roast(){
 
 let friend = document.getElementById("name").value;
 
 if(friend==""){
-friend="Your friend";
+    friend="Your friend";
 }
-
 
 count++;
 
-if(count <= 10){
+if(count<=10){
 
-let message = roasts[count-1];
+    let message = roasts[count-1];
 
-message = message.replaceAll("{{name}}", friend);
+    message = message.replaceAll("{{name}}",friend);
 
-document.getElementById("roast").innerHTML = message;
+    document.getElementById("roast").innerHTML=message;
 
-document.getElementById("level").innerHTML =
-"Roast Level: " + count + "/10";
+    document.getElementById("level").innerHTML=
+    "Roast Level: "+count+"/10";
 
+    document.getElementById("bar").style.width=
+    (count*10)+"%";
 
-document.getElementById("bar").style.width =
-(count * 10) + "%";
+}else{
 
-}
-
-else{
-
-document.getElementById("roast").innerHTML =
-"💀 SYSTEM ERROR: Roast engine overheated.";
+    document.getElementById("roast").innerHTML=
+    "💀 SYSTEM ERROR: Roast engine overheated.";
 
 }
 
 }
-
 
 </script>
-
 
 </body>
 </html>
